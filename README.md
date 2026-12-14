@@ -3,7 +3,7 @@
 plot_snp reads one or more S-parameter files with any number of ports (*.snp) 
 and plots magnitude (dB) and phase of all selected parameters.
 
-To run the inductor plot and analysis, specify the *.snp file(s) and the requested S-parameters as commandline parameter. Order does not matter. Default is S11.
+To plot, specify the *.snp file(s) and the requested S-parameters as command-line parameters. Order does not matter. Default is S11. File extensions in upper case, as many VNAs write them (e.g. `.S2P`), work too.
 
 example:
 ```
@@ -27,6 +27,10 @@ Add `-zoom` to also open a third window with a Smith chart zoomed in to |&Gamma;
 python plot_snp.py data.s2p S11 S21 -smith -zoom
 ```
 
+For files with 10 or more ports, write both port numbers with the same number of digits: `S0110` is S(1,10), `S1010` is S(10,10).
+
+`--help` prints the usage, `--version` the version.
+
 
 
 # Use from Python
@@ -45,7 +49,7 @@ figures[0].savefig("data_s11_s21.png")
 ```
 
 # Prerequisites
-The code requires Python3 with the skitkit-rf library.
+The code requires Python 3.9 or newer with the scikit-rf library.
 https://scikit-rf.readthedocs.io/en/latest/tutorials/index.html
 
 `pip install plot_snp` installs scikit-rf and matplotlib.
